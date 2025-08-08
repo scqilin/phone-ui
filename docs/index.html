@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PhoneUI 演示</title>
+    <style>
+      body {
+        background: #f8f8f8;
+        padding: 40px;
+      }
+      .custom-warning {
+        color: #fff;
+        background: #0070f3;
+        border-radius: 6px;
+        padding: 8px 18px;
+        margin: 18px auto 8px auto;
+        width: fit-content;
+        font-size: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        letter-spacing: 1px;
+      }
+      .phone-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-end;
+        transform-origin: top center;
+      }
+      .phone-ui-container-scqilin {
+        margin: 24px!important;
+        zoom: 0.5;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>PhoneUI 基础测试</h2>
+    <div class="custom-warning">⚠️ 下方所有机型尺寸与按钮布局均为演示效果，并非真实手机，仅供开发测试参考！</div>
+    <div class="phone-container"></div>
+    <script type="module">
+      const phoneConfig = [
+        { phoneType: "iphone16", img: "./image/iphone16-1.jpg" },
+        { phoneType: "iphone16plus", img: "./image/iphone16-2.jpg" },
+        { phoneType: "iphone16pro", img: "./image/iphone16-3.jpg" },
+        { phoneType: "iphone16promax", img: "./image/iphone16-4.jpg" },
+      ];
+      import { createPhoneUI } from "./phone-ui.esm.js";
+      const dom = document.querySelector(".phone-container");
+      phoneConfig.forEach((config) => {
+        const phoneDiv = document.createElement("div");
+        phoneDiv.style.display = "inline-block";
+        phoneDiv.style.margin = "10px";
+        createPhoneUI({
+          container: phoneDiv,
+          phoneType: config.phoneType,
+          frameColor: "#111",
+          screenColor: "#fff",
+          showButtons: true,
+        });
+        // 设置壁纸
+        const screen = phoneDiv.querySelector(".phone-ui-screen");
+        if (screen && config.img) {
+          screen.style.background = `url('${config.img}') center/cover no-repeat`;
+        }
+        // 添加机型名称
+        const label = document.createElement('div');
+        label.textContent = config.phoneType;
+        label.style.textAlign = 'center';
+        label.style.marginTop = '18px';
+        label.style.fontSize = '28px';
+        label.style.color = '#333';
+        phoneDiv.appendChild(label);
+        dom.appendChild(phoneDiv);
+      });
+
+      // 测试自定义机型
+      const customPhoneDiv = document.createElement("div");
+      customPhoneDiv.style.display = "inline-block";
+      createPhoneUI({
+        container: customPhoneDiv,
+        phoneType: "custom",
+        frameColor: "#003e9f",
+        screenColor: "#c2d6f5",
+        showButtons: true,
+      });
+      // 设置自定义机型的壁纸
+      const customScreen = customPhoneDiv.querySelector(".phone-ui-screen");
+      if (customScreen) {
+        customScreen.style.background = `url('./image/custom.jpg') center/cover no-repeat`;
+      }
+      const customLabel = document.createElement('div');
+      customLabel.textContent = '自定义机型';
+      customLabel.style.textAlign = 'center';
+      customLabel.style.marginTop = '18px';
+      customLabel.style.fontSize = '28px';
+      customLabel.style.color = '#333';
+      customPhoneDiv.appendChild(customLabel);
+      dom.appendChild(customPhoneDiv);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "name": "@scqilin/phone-ui",
+  "version": "0.1.0",
+  "description": "原生 TypeScript 手机外观组件库，支持多机型配置。",
+  "main": "dist/phone-ui.umd.js",
+  "module": "dist/phone-ui.esm.js",
+  "types": "dist/types/phone-ui.d.ts",
+  "files": [
+    "dist"
+  ],
+  "author": "scqilin <your@email.com> (https://github.com/scqilin)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scqilin/phone-ui.git"
+  },
+  "homepage": "https://scqilin.github.io/phone-ui/",
+  "bugs": {
+    "url": "https://github.com/scqilin/phone-ui/issues"
+  },
+  "keywords": [
+    "phone",
+    "ui",
+    "component",
+    "typescript",
+    "mobile",
+    "模拟手机",
+    "组件库"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "cd docs && python -m http.server 8080",
+    "preview": "npm run build && npm run dev"
+  },
+  "devDependencies": {
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^11.1.2",
+    "rollup": "^4.16.4",
+    "rollup-plugin-import-css": "^3.0.0",
+    "tslib": "^2.8.1",
+    "typescript": "^5.4.5"
+  }
+}
